@@ -1,0 +1,170 @@
+# Countersign
+
+**Multi-party signing for any file, recorded on Gno.land.**
+
+Countersign is a public registry of documents that several people have to sign. You pin a file's SHA-256 fingerprint on chain, name the addresses that must sign it, and share one link. Each signer hashes **their own copy** and signs with that hash, so every signature is tied to the exact same bytes. Anyone can later check a file against the registry by its fingerprint, in a browser, with no wallet.
+
+The file itself never goes on chain. Only its fingerprint, a short title, an optional note and the signatures do.
+
+Realm: `gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign`
+Package: `gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign`
+
+## The problem
+
+Small agreements get "signed" in ways that are hard to check later: a reply-all saying "agreed", a PDF passed around until nobody knows which version is final, a signing service that holds the only record. Three questions come up again and again:
+
+1. Which exact file did everyone agree to?
+2. Who agreed, and when?
+3. Can someone outside the deal check it without an account?
+
+Countersign answers all three with a public record that nobody can quietly edit, and that costs nothing to read.
+
+## How it works
+
+1. **Hash the file** on your own machine: `sha256sum agreement.pdf` (macOS: `shasum -a 256 agreement.pdf`).
+2. **Register it.** Call `Register` with the hash, a title, an optional note, the signers' addresses and how many days they have to answer. You get a document number and a page at `countersign:doc/<number>`.
+3. **Signers sign with their own hash.** Each signer hashes the copy they received and calls `Sign` with that hash. If their copy differs by even one byte, the hashes differ and the realm refuses the signature. Nobody signs a file they have not checked.
+4. **Signers can decline** with a short reason instead. One decline closes the document.
+5. **The page updates live.** It shows each signer's answer, the block and time, and a full history. When every signer has signed, the status turns to **Fully signed**.
+6. **Anyone verifies.** Hash any copy of the file and open `countersign:hash/<sha256>`. A match lists every document registered with that exact file and its status.
+
+The owner can **revoke** a document (for example when a corrected version replaces it) or **transfer** ownership. Nothing is deleted: revocations, transfers, signatures and declines all stay in the history.
+
+### Statuses
+
+| Status | Meaning |
+| --- | --- |
+| 🟡 Collecting | Waiting for signatures |
+| 🟢 Fully signed | Every signer signed with the matching hash |
+| 🔴 Declined | A signer declined (the reason is shown) |
+| ⚪ Expired | The signing deadline passed before everyone signed |
+| ⛔ Revoked | The owner withdrew the document |
+
+## Pages (gnoweb)
+
+| Path | What it shows |
+| --- | --- |
+| `countersign` | Overview, totals, the latest documents, how to use it |
+| `countersign:doc/<n>` | The certificate page of one document: fingerprint, owner, deadline, each signer's answer, history, action links |
+| `countersign:hash/<sha256>` | Verify a file: every document registered with that fingerprint, or "No match" |
+| `countersign:addr/<g1…>` | An address's inbox: documents waiting for its signature, and the others it owns or signed |
+
+Every action link opens gnoweb's Actions form for that function with the document number filled in. The form also shows the matching `gnokey` command.
+
+## Architecture
+
+```
+p/<addr>/cosign            pure package, no state
+  Document, Answer, Entry  the data model
+  New / Sign / Decline /   rules and state transitions, given the block
+  Revoke / Transfer        time and height
+  StatusAt(now)            status is computed, never stored, so a deadline
+                           takes effect without any transaction
+  NormalizeDigest,         input validation
+  ParseSigners
+
+r/<addr>/countersign       the realm
+  docs      avl.Tree       document number -> *cosign.Document
+  byDigest  avl.Tree       sha256 -> document numbers (verification)
+  byAddr    avl.Tree       address -> document numbers (inboxes)
+  Register, Sign, Decline, Revoke, TransferOwnership   crossing functions
+  StatusOf, IsFullySigned, HasSigned, Lookup, Count    read-only API for other realms
+  Render                   gnoweb pages, routed with p/nt/mux
+```
+
+Design choices:
+
+- **Sign what you hashed.** `Sign` takes a digest and compares it with the registered one. A signature can only exist for the exact file.
+- **Status is derived.** `StatusAt(now)` is computed from the answers, the revoke flag and the deadline. An expired document needs no clean-up transaction.
+- **Callers are identified with `cur.Previous()`**, never with the transaction origin, so another realm cannot sign on a user's behalf.
+- **All user text is escaped** with `p/nt/markdown/sanitize` before it is rendered (titles, notes, reasons, table cells). A title cannot inject links, headings or break a table.
+- **Bounded input.** Up to 12 signers, an 80-character title, a 280-character note, a 140-character reason and a deadline of at most 365 days.
+- **No coins are held.** The realm never takes or sends funds.
+- **Composable.** Other realms can call `IsFullySigned(id)` or `HasSigned(id, addr)` to gate their own logic, for example releasing a payment only once a contract is fully signed. The rules live in `p/cosign`, so another realm can reuse them with its own storage.
+
+## Public functions
+
+| Function | Who can call | Effect |
+| --- | --- | --- |
+| `Register(digest, title, note, signers, signDays) int` | anyone | Creates a document and returns its number. `signers` is a list of addresses separated by commas or spaces. `signDays` = 0 means no deadline. |
+| `Sign(id, digest) string` | a listed signer | Signs, if `digest` matches. Returns the new status. |
+| `Decline(id, reason) string` | a listed signer | Declines with an optional reason. |
+| `Revoke(id, reason) string` | the owner | Withdraws the document. |
+| `TransferOwnership(id, newOwner)` | the owner | Hands over the right to revoke and transfer. |
+| `StatusOf(id) string` | read-only | Current status. |
+| `IsFullySigned(id) bool` | read-only | True when every signer signed and it is not revoked. |
+| `HasSigned(id, addr) bool` | read-only | Whether `addr` signed. |
+| `Lookup(digest) []int` | read-only | Document numbers registered with that file. |
+| `Count() int` | read-only | Number of documents. |
+
+## Tech stack
+
+- Gno (`gno = "0.9"` in `gnomod.toml`), run and tested with the `gno` CLI built from gno.land release `v1.8.1-rc.1`, the version the Onyx testnet (`onyx-1`) runs
+- gno.land packages: `p/nt/avl/v0`, `p/nt/mux/v0`, `p/nt/ufmt/v0`, `p/nt/markdown/sanitize/v0`; tests use `p/nt/uassert/v0`, `p/nt/urequire/v0`, `p/nt/testutils/v0`
+- `gnokey` to deploy and call, `gnodev` for a local chain, gnoweb for the interface
+- Go 1.25.9 or newer, only to build the Gno tools
+
+## Run it
+
+Install the Gno tools (from a checkout of github.com/gnolang/gno at tag `v1.8.1-rc.1`):
+
+```sh
+cd gnovm && go install ./cmd/gno
+cd ../gno.land && go install ./cmd/gnokey
+cd ../contribs/gnodev && go install .
+```
+
+Run the tests from the repository root (the `gnowork.toml` file links the two packages):
+
+```sh
+gno test ./p/... ./r/...
+gno lint ./p/... ./r/...
+```
+
+Run a local chain with the realm and open http://localhost:8888:
+
+```sh
+gnodev -paths gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign .
+```
+
+Try the full flow locally (`alice` and `bob` are keys in your local keybase; gnodev funds them):
+
+```sh
+DIGEST=$(sha256sum demo/sample-agreement.txt | cut -d' ' -f1)
+REALM=gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign
+COMMON="-gas-fee 25000ugnot -gas-wanted 25000000 -chainid dev -remote 127.0.0.1:26657 -broadcast"
+
+gnokey maketx call -pkgpath $REALM -func Register \
+  -args $DIGEST -args "Studio rental, Q1 2027" -args "Room B, Saturdays" \
+  -args "<alice g1 address>, <bob g1 address>" -args 14 $COMMON alice
+gnokey maketx call -pkgpath $REALM -func Sign -args 1 -args $DIGEST $COMMON alice
+gnokey maketx call -pkgpath $REALM -func Sign -args 1 -args $DIGEST $COMMON bob
+```
+
+Then open `http://localhost:8888/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/1`.
+
+## Deploy
+
+Deploys go under your own address namespace, so change the `g1…` part of the module path in `p/cosign/gnomod.toml`, `r/countersign/gnomod.toml` and the `cosign` import in the realm to your address. Get test GNOT from https://faucet.gno.land (pick Onyx), then:
+
+```sh
+KEY=<your key name> ./scripts/deploy.sh
+```
+
+Network details: https://docs.gno.land/resources/gnoland-networks
+
+## Tests
+
+`p/cosign` (8 tests): digest normalisation, signer parsing and limits, input validation, signing to completion, wrong-hash and non-signer rejection, declines, deadlines, revoke and transfer rules, labels.
+
+`r/countersign` (8 tests): the full register-sign-complete flow through the realm, every rejection path (non-signer, wrong hash, malformed hash, unknown document, double signing), input validation, decline flow, deadline expiry over simulated blocks, revoke and ownership transfer, markdown injection in titles and notes, and every Render page including not-found cases.
+
+## Roadmap
+
+- Optional signer roles (witness, approver) and an order in which signers must sign
+- Per-document comments from signers
+- A small web page that hashes a file in the browser and opens the matching `hash/` page
+
+## License
+
+MIT. Copyright (c) 2026 Berry Creative LLC. Contact: berrycreativeteam@gmail.com

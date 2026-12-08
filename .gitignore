@@ -1,0 +1,4 @@
+*.key
+*.mnemonic
+.env
+.DS_Store
