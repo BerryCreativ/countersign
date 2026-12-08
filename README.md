@@ -6,8 +6,8 @@ Countersign is a public registry of documents that several people have to sign. 
 
 The file itself never goes on chain. Only its fingerprint, a short title, an optional note and the signatures do.
 
-Realm: `gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign`
-Package: `gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign`
+Realm: `gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign`
+Package: `gno.land/p/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/cosign`
 
 ## Live on Onyx testnet
 
@@ -15,24 +15,24 @@ Deployed on the Gno.land Onyx testnet (`onyx-1`) on December 8, 2026.
 
 | What | Link |
 | --- | --- |
-| Realm (gnoweb) | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign |
-| Document #1, studio rental, fully signed | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/1 |
-| Document #2, invoice, declined | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/2 |
-| Verify `demo/sample-agreement.txt` by its fingerprint | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:hash/6200dcc18b977cf8bc49a3ffb52966a822b39febf13b1b6a4a4d427dfd8a45dc |
-| Co-signer's address page | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:addr/g13l534zqpq8yps5qnspjty2stdxg4j477k47gdd |
-| `cosign` package | https://onyx.testnets.gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign |
+| Realm (gnoweb) | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign |
+| Document #1, studio rental, fully signed | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/1 |
+| Document #2, invoice, declined | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/2 |
+| Verify `demo/sample-agreement.txt` by its fingerprint | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:hash/6200dcc18b977cf8bc49a3ffb52966a822b39febf13b1b6a4a4d427dfd8a45dc |
+| Co-signer's address page | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:addr/g13l534zqpq8yps5qnspjty2stdxg4j477k47gdd |
+| `cosign` package | https://onyx.testnets.gno.land/p/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/cosign |
 
 Transactions, confirmed on chain (the link opens the transaction record from the Onyx RPC):
 
 | Step | Block | Transaction hash | Record |
 | --- | ---: | --- | --- |
-| Deploy `cosign` package | 1717115 | `//KsBO55keKBTtrzRPZr33vBm+2SIFtBZ8befMXo2KY=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22//KsBO55keKBTtrzRPZr33vBm%2B2SIFtBZ8befMXo2KY=%22) |
-| Deploy `countersign` realm | 1717124 | `zOuhfrEAbAf81HrKNHAvg+i5uHbiqByid27JK6hhOdE=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22zOuhfrEAbAf81HrKNHAvg%2Bi5uHbiqByid27JK6hhOdE=%22) |
-| Register document #1 | 1717137 | `097Ud1wUUpQAazycoZkknyH9+8Iw/1no90sKO9ttL+8=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22097Ud1wUUpQAazycoZkknyH9%2B8Iw%2F1no90sKO9ttL%2B8=%22) |
-| Owner signs #1 | 1717138 | `3TtJwnbdz1aPSq3a2yrt2ULB+bozJOWAqc1V1l2AZxg=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%223TtJwnbdz1aPSq3a2yrt2ULB%2BbozJOWAqc1V1l2AZxg=%22) |
-| Co-signer signs #1, fully signed | 1717139 | `rZn3v9KW+P5py+RCDuStknNoQ3aMctz6wm9JxSxckds=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22rZn3v9KW%2BP5py%2BRCDuStknNoQ3aMctz6wm9JxSxckds=%22) |
-| Register document #2 | 1717140 | `c6rIGVkZvBGvguXO9RN/YCIivisONqKfaHuSPtoGVXI=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22c6rIGVkZvBGvguXO9RN%2FYCIivisONqKfaHuSPtoGVXI=%22) |
-| Co-signer declines #2 | 1717141 | `KBnBTzK9t029lS7LFXLHfsgkT/u/vX2Eij8RNsbxBis=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22KBnBTzK9t029lS7LFXLHfsgkT%2Fu%2FvX2Eij8RNsbxBis=%22) |
+| Deploy `cosign` package | 1717326 | `CfmH+2VeLtIyb8XR97n+dl0ngdYubnyMLsdzkX9C5og=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22CfmH%2B2VeLtIyb8XR97n%2Bdl0ngdYubnyMLsdzkX9C5og%3D%22) |
+| Deploy `countersign` realm | 1717337 | `ZldEBrxYTHdmOlNII2xzOjwQKtHCBw4Ua7MABOPpNmk=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22ZldEBrxYTHdmOlNII2xzOjwQKtHCBw4Ua7MABOPpNmk%3D%22) |
+| Register document #1 | 1717350 | `mjwuuhMInlm+rKaZyk4KKiyk652IwzXWxFWVjocNV/8=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22mjwuuhMInlm%2BrKaZyk4KKiyk652IwzXWxFWVjocNV%2F8%3D%22) |
+| Owner signs #1 | 1717351 | `em2mLwmafshLiDR3qE8b5diy8w+NdBtMTNp3R7YXlgQ=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22em2mLwmafshLiDR3qE8b5diy8w%2BNdBtMTNp3R7YXlgQ%3D%22) |
+| Co-signer signs #1, fully signed | 1717352 | `ooq5F7aq/zDhwnurs/FHABaMA4K/PsX/DM5un8Zk6Xs=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22ooq5F7aq%2FzDhwnurs%2FFHABaMA4K%2FPsX%2FDM5un8Zk6Xs%3D%22) |
+| Register document #2 | 1717353 | `M2Mv2cg4mZT8Fupt4G/aIw9aJMUT9O2aE0j5753/DHo=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22M2Mv2cg4mZT8Fupt4G%2FaIw9aJMUT9O2aE0j5753%2FDHo%3D%22) |
+| Co-signer declines #2 | 1717354 | `RVMHZhnXlSW7CQC5a7dBLSUZxXe/mx40yaojulP4toY=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22RVMHZhnXlSW7CQC5a7dBLSUZxXe%2Fmx40yaojulP4toY%3D%22) |
 
 Before the co-signer signed #1, a signature with the hash of an edited copy of the agreement was sent and refused by the realm with "digest does not match the registered document". A failed call is not recorded as a successful transaction.
 
@@ -50,11 +50,11 @@ Countersign answers all three with a public record that nobody can quietly edit,
 ## How it works
 
 1. **Hash the file** on your own machine: `sha256sum agreement.pdf` (macOS: `shasum -a 256 agreement.pdf`).
-2. **Register it.** Call `Register` with the hash, a title, an optional note, the signers' addresses and how many days they have to answer. You get a document number and a page at `countersign:doc/<number>`.
+2. **Register it.** Call `Register` with the hash, a title, an optional note, the signers' addresses and how many days they have to answer. You get a document number and a page at `countersign:doc/NUMBER`.
 3. **Signers sign with their own hash.** Each signer hashes the copy they received and calls `Sign` with that hash. If their copy differs by even one byte, the hashes differ and the realm refuses the signature. Nobody signs a file they have not checked.
 4. **Signers can decline** with a short reason instead. One decline closes the document.
 5. **The page updates live.** It shows each signer's answer, the block and time, and a full history. When every signer has signed, the status turns to **Fully signed**.
-6. **Anyone verifies.** Hash any copy of the file and open `countersign:hash/<sha256>`. A match lists every document registered with that exact file and its status.
+6. **Anyone verifies.** Hash any copy of the file and open `countersign:hash/SHA256`. A match lists every document registered with that exact file and its status.
 
 The owner can **revoke** a document (for example when a corrected version replaces it) or **transfer** ownership. Nothing is deleted: revocations, transfers, signatures and declines all stay in the history.
 
@@ -73,16 +73,16 @@ The owner can **revoke** a document (for example when a corrected version replac
 | Path | What it shows |
 | --- | --- |
 | `countersign` | Overview, totals, the latest documents, how to use it |
-| `countersign:doc/<n>` | The certificate page of one document: fingerprint, owner, deadline, each signer's answer, history, action links |
-| `countersign:hash/<sha256>` | Verify a file: every document registered with that fingerprint, or "No match" |
-| `countersign:addr/<g1…>` | An address's inbox: documents waiting for its signature, and the others it owns or signed |
+| `countersign:doc/NUMBER` | The certificate page of one document: fingerprint, owner, deadline, each signer's answer, history, action links |
+| `countersign:hash/SHA256` | Verify a file: every document registered with that fingerprint, or "No match" |
+| `countersign:addr/ADDRESS` | An address's inbox: documents waiting for its signature, and the others it owns or signed |
 
 Every action link opens gnoweb's Actions form for that function with the document number filled in. The form also shows the matching `gnokey` command.
 
 ## Architecture
 
 ```
-p/<addr>/cosign            pure package, no state
+p/ADDRESS/cosign           pure package, no state
   Document, Answer, Entry  the data model
   New / Sign / Decline /   rules and state transitions, given the block
   Revoke / Transfer        time and height
@@ -91,7 +91,7 @@ p/<addr>/cosign            pure package, no state
   NormalizeDigest,         input validation
   ParseSigners
 
-r/<addr>/countersign       the realm
+r/ADDRESS/countersign      the realm
   docs      avl.Tree       document number -> *cosign.Document
   byDigest  avl.Tree       sha256 -> document numbers (verification)
   byAddr    avl.Tree       address -> document numbers (inboxes)
@@ -152,44 +152,44 @@ gno lint ./p/... ./r/...
 Run a local chain with the realm and open http://localhost:8888:
 
 ```sh
-gnodev -paths gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign .
+gnodev -paths gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign .
 ```
 
 Try the full flow locally (`alice` and `bob` are keys in your local keybase; gnodev funds them):
 
 ```sh
 DIGEST=$(sha256sum demo/sample-agreement.txt | cut -d' ' -f1)
-REALM=gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign
+REALM=gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign
 COMMON="-gas-fee 25000ugnot -gas-wanted 25000000 -chainid dev -remote 127.0.0.1:26657 -broadcast"
 
 gnokey maketx call -pkgpath $REALM -func Register \
   -args $DIGEST -args "Studio rental, Q1 2027" -args "Room B, Saturdays" \
-  -args "<alice g1 address>, <bob g1 address>" -args 14 $COMMON alice
+  -args "ALICE_G1_ADDRESS, BOB_G1_ADDRESS" -args 14 $COMMON alice
 gnokey maketx call -pkgpath $REALM -func Sign -args 1 -args $DIGEST $COMMON alice
 gnokey maketx call -pkgpath $REALM -func Sign -args 1 -args $DIGEST $COMMON bob
 ```
 
-Then open `http://localhost:8888/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/1`.
+Then open `http://localhost:8888/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/1`.
 
 ## Deploy
 
 Deploys go under your own address namespace, so change the `g1…` part of the module path in `p/cosign/gnomod.toml`, `r/countersign/gnomod.toml` and the `cosign` import in the realm to your address. Get test GNOT from https://faucet.gno.land (pick Onyx), then:
 
 ```sh
-KEY=<your key name> ./scripts/deploy.sh
+KEY=YOUR_KEY_NAME ./scripts/deploy.sh
 ```
 
 Network details: https://docs.gno.land/resources/gnoland-networks
 
 ## Demo video
 
-[demo/countersign-demo.mp4](demo/countersign-demo.mp4) is a 2 minute 4 second captioned walkthrough of the live realm on Onyx: hashing the file, registering it, signing, the refused edited copy, verification by fingerprint and a declined document. Captions are also in [demo/countersign-demo.srt](demo/countersign-demo.srt).
+[demo/countersign-demo.mp4](demo/countersign-demo.mp4) is a 2 minute 4 second captioned walkthrough of the live realm on Onyx: hashing the file, registering it, the realm's Sign form, signing, the refused edited copy, verification by fingerprint and a declined document. Captions are also in [demo/countersign-demo.srt](demo/countersign-demo.srt).
 
 ## Tests
 
 `p/cosign` (8 tests): digest normalisation, signer parsing and limits, input validation, signing to completion, wrong-hash and non-signer rejection, declines, deadlines, revoke and transfer rules, labels.
 
-`r/countersign` (8 tests): the full register-sign-complete flow through the realm, every rejection path (non-signer, wrong hash, malformed hash, unknown document, double signing), input validation, decline flow, deadline expiry over simulated blocks, revoke and ownership transfer, markdown injection in titles and notes, and every Render page including not-found cases.
+`r/countersign` (10 tests): the full register-sign-complete flow through the realm, every rejection path (non-signer, wrong hash, malformed hash, unknown document, double signing), input validation, decline flow, deadline expiry over simulated blocks, revoke and ownership transfer, markdown injection in titles and notes, every Render page including not-found cases, no angle-bracket placeholders in any rendered page, and escaping of angle brackets in user-written titles and notes.
 
 ## Roadmap
 

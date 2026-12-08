@@ -174,3 +174,37 @@ func TestRenderPages(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(Render("addr/nope"), "Not an address"))
 	uassert.True(t, strings.Contains(Render("nowhere/at/all"), "Not found"))
 }
+
+func TestRenderHasNoAngleBracketPlaceholders(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(alice))
+	id := Register(cross(cur), fileB, "Angle bracket check", "", signers(bob), 0)
+	pages := map[string]string{
+		"home":    Render(""),
+		"doc":     Render("doc/" + strconv.Itoa(id)),
+		"hash":    Render("hash/" + fileB),
+		"nomatch": Render("hash/" + fileA),
+		"addr":    Render("addr/" + bob.String()),
+		"missing": Render("doc/99999"),
+		"bad":     Render("nowhere"),
+	}
+	for name, page := range pages {
+		uassert.False(t, strings.Contains(page, "<"), name+": '<' in rendered markdown")
+		uassert.False(t, strings.Contains(page, "> ") && strings.Contains(page, " <"), name+": angle brackets")
+		uassert.False(t, strings.Contains(page, "&lt;"), name+": escaped '<' in rendered markdown")
+	}
+	doc := pages["doc"]
+	uassert.True(t, strings.Contains(doc, "Run `sha256sum agreement.pdf` (macOS: `shasum -a 256 agreement.pdf`)"), doc)
+	uassert.True(t, strings.Contains(pages["home"], "`countersign:hash/SHA256`"), pages["home"])
+}
+
+func TestUserTextAngleBracketsAreEscaped(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(alice))
+	id := Register(cross(cur), fileA, "Deal <b>bold</b>", "note <i>x</i> & <script>", signers(bob), 0)
+	page := Render("doc/" + strconv.Itoa(id))
+	uassert.False(t, strings.Contains(page, "<b>"), page)
+	uassert.False(t, strings.Contains(page, "<i>"), page)
+	uassert.False(t, strings.Contains(page, "<script>"), page)
+	uassert.True(t, strings.Contains(page, `Deal \<b\>bold\</b\>`), page)
+	uassert.True(t, strings.Contains(page, `\<i\>x\</i\>`), page)
+	uassert.True(t, strings.Contains(page, `\<script\>`), page)
+}

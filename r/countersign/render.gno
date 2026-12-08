@@ -9,7 +9,7 @@ import (
 	"gno.land/p/nt/mux/v0"
 	"gno.land/p/nt/ufmt/v0"
 
-	"gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign"
+	"gno.land/p/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/cosign"
 )
 
 const (
@@ -106,7 +106,7 @@ func renderHome(res *mux.ResponseWriter, _ *mux.Request) {
 	b.WriteString("1. **Hash your file** on your own machine: `sha256sum agreement.pdf`\n")
 	b.WriteString("2. **Register it** with a title and the signers' addresses: [Register](" + self + "$help&func=Register)\n")
 	b.WriteString("3. **Signers sign** with the hash of *their* copy. A different file gives a different hash and the signature is refused: [Sign](" + self + "$help&func=Sign)\n")
-	b.WriteString("4. **Anyone verifies** a file at `" + self + ":hash/<sha256>`\n\n")
+	b.WriteString("4. **Anyone verifies** a file at `" + self + ":hash/SHA256`\n\n")
 	b.WriteString("Signers can also [Decline](" + self + "$help&func=Decline) with a reason. The owner can [Revoke](" + self + "$help&func=Revoke) a document or [hand it over](" + self + "$help&func=TransferOwnership). Nothing is ever deleted: every step stays in the document's history.\n\n")
 
 	b.WriteString("## Latest documents\n\n")
@@ -122,9 +122,9 @@ func renderHome(res *mux.ResponseWriter, _ *mux.Request) {
 	}
 
 	b.WriteString("## Look something up\n\n")
-	b.WriteString("- A file: `" + self + ":hash/<sha256 of the file>`\n")
-	b.WriteString("- An address (documents it owns or must sign): `" + self + ":addr/<g1 address>`\n")
-	b.WriteString("- A document: `" + self + ":doc/<number>`\n\n")
+	b.WriteString("- A file: `" + self + ":hash/SHA256` (the SHA-256 of the file)\n")
+	b.WriteString("- An address (documents it owns or must sign): `" + self + ":addr/ADDRESS` (a g1 address)\n")
+	b.WriteString("- A document: `" + self + ":doc/NUMBER`\n\n")
 	b.WriteString("---\n\nBuilt by Berry Creative LLC. Status labels: 🟡 collecting · 🟢 fully signed · 🔴 declined · ⚪ expired · ⛔ revoked\n")
 	res.Write(b.String())
 }
@@ -144,7 +144,7 @@ func renderDoc(res *mux.ResponseWriter, req *mux.Request) {
 	b.WriteString("# 📄 " + sanitize.InlineText(d.Title) + "\n\n")
 	b.WriteString(ufmt.Sprintf("**%s** · %d of %d signatures · document #%d\n\n", st.Badge(), d.SignedCount(), len(d.Answers), d.ID))
 	if d.Note != "" {
-		b.WriteString(strings.TrimSpace(sanitize.Blockquote(d.Note)) + "\n\n")
+		b.WriteString("> " + sanitize.InlineText(d.Note) + "\n\n")
 	}
 	b.WriteString("| | |\n| --- | --- |\n")
 	b.WriteString("| SHA-256 | `" + d.Digest + "` |\n")
@@ -187,7 +187,7 @@ func renderDoc(res *mux.ResponseWriter, req *mux.Request) {
 	}
 
 	b.WriteString("\n## Check your copy\n\n")
-	b.WriteString("Run `sha256sum <your file>` (macOS: `shasum -a 256 <your file>`). If the result equals the SHA-256 above, your file is the one on this page. ")
+	b.WriteString("Run `sha256sum agreement.pdf` (macOS: `shasum -a 256 agreement.pdf`). If the result equals the SHA-256 above, your file is the one on this page. ")
 	b.WriteString("[All documents with this fingerprint](" + self + ":hash/" + d.Digest + ")\n\n")
 
 	if st == cosign.Collecting || !d.Revoked {

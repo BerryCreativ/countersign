@@ -16,7 +16,7 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 
-	"gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign"
+	"gno.land/p/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/cosign"
 )
 
 const MaxSignDays = 365
