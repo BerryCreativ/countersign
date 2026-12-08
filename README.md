@@ -9,6 +9,34 @@ The file itself never goes on chain. Only its fingerprint, a short title, an opt
 Realm: `gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign`
 Package: `gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign`
 
+## Live on Onyx testnet
+
+Deployed on the Gno.land Onyx testnet (`onyx-1`) on December 8, 2026.
+
+| What | Link |
+| --- | --- |
+| Realm (gnoweb) | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign |
+| Document #1, studio rental, fully signed | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/1 |
+| Document #2, invoice, declined | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:doc/2 |
+| Verify `demo/sample-agreement.txt` by its fingerprint | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:hash/6200dcc18b977cf8bc49a3ffb52966a822b39febf13b1b6a4a4d427dfd8a45dc |
+| Co-signer's address page | https://onyx.testnets.gno.land/r/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/countersign:addr/g13l534zqpq8yps5qnspjty2stdxg4j477k47gdd |
+| `cosign` package | https://onyx.testnets.gno.land/p/g1zxygyrydf3f6pzt302lkn7rngavxa4e2n4hzz4/cosign |
+
+Transactions, confirmed on chain (the link opens the transaction record from the Onyx RPC):
+
+| Step | Block | Transaction hash | Record |
+| --- | ---: | --- | --- |
+| Deploy `cosign` package | 1717115 | `//KsBO55keKBTtrzRPZr33vBm+2SIFtBZ8befMXo2KY=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22//KsBO55keKBTtrzRPZr33vBm%2B2SIFtBZ8befMXo2KY=%22) |
+| Deploy `countersign` realm | 1717124 | `zOuhfrEAbAf81HrKNHAvg+i5uHbiqByid27JK6hhOdE=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22zOuhfrEAbAf81HrKNHAvg%2Bi5uHbiqByid27JK6hhOdE=%22) |
+| Register document #1 | 1717137 | `097Ud1wUUpQAazycoZkknyH9+8Iw/1no90sKO9ttL+8=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22097Ud1wUUpQAazycoZkknyH9%2B8Iw%2F1no90sKO9ttL%2B8=%22) |
+| Owner signs #1 | 1717138 | `3TtJwnbdz1aPSq3a2yrt2ULB+bozJOWAqc1V1l2AZxg=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%223TtJwnbdz1aPSq3a2yrt2ULB%2BbozJOWAqc1V1l2AZxg=%22) |
+| Co-signer signs #1, fully signed | 1717139 | `rZn3v9KW+P5py+RCDuStknNoQ3aMctz6wm9JxSxckds=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22rZn3v9KW%2BP5py%2BRCDuStknNoQ3aMctz6wm9JxSxckds=%22) |
+| Register document #2 | 1717140 | `c6rIGVkZvBGvguXO9RN/YCIivisONqKfaHuSPtoGVXI=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22c6rIGVkZvBGvguXO9RN%2FYCIivisONqKfaHuSPtoGVXI=%22) |
+| Co-signer declines #2 | 1717141 | `KBnBTzK9t029lS7LFXLHfsgkT/u/vX2Eij8RNsbxBis=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22KBnBTzK9t029lS7LFXLHfsgkT%2Fu%2FvX2Eij8RNsbxBis=%22) |
+
+Before the co-signer signed #1, a signature with the hash of an edited copy of the agreement was sent and refused by the realm with "digest does not match the registered document". A failed call is not recorded as a successful transaction.
+
+
 ## The problem
 
 Small agreements get "signed" in ways that are hard to check later: a reply-all saying "agreed", a PDF passed around until nobody knows which version is final, a signing service that holds the only record. Three questions come up again and again:
@@ -152,6 +180,10 @@ KEY=<your key name> ./scripts/deploy.sh
 ```
 
 Network details: https://docs.gno.land/resources/gnoland-networks
+
+## Demo video
+
+[demo/countersign-demo.mp4](demo/countersign-demo.mp4) is a 2 minute 4 second captioned walkthrough of the live realm on Onyx: hashing the file, registering it, signing, the refused edited copy, verification by fingerprint and a declined document. Captions are also in [demo/countersign-demo.srt](demo/countersign-demo.srt).
 
 ## Tests
 
