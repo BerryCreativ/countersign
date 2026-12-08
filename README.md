@@ -18,6 +18,7 @@ Deployed on the Gno.land Onyx testnet (`onyx-1`) on December 8, 2026.
 | Realm (gnoweb) | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign |
 | Document #1, studio rental, fully signed | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/1 |
 | Document #2, invoice, declined | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/2 |
+| Document #3, the document recorded in the demo video, fully signed | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:doc/3 |
 | Verify `demo/sample-agreement.txt` by its fingerprint | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:hash/6200dcc18b977cf8bc49a3ffb52966a822b39febf13b1b6a4a4d427dfd8a45dc |
 | Co-signer's address page | https://onyx.testnets.gno.land/r/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/countersign:addr/g13l534zqpq8yps5qnspjty2stdxg4j477k47gdd |
 | `cosign` package | https://onyx.testnets.gno.land/p/g1shnjmflklgrvzdajccprv4cxd2zhxk79hlvk3n/cosign |
@@ -33,8 +34,11 @@ Transactions, confirmed on chain (the link opens the transaction record from the
 | Co-signer signs #1, fully signed | 1717352 | `ooq5F7aq/zDhwnurs/FHABaMA4K/PsX/DM5un8Zk6Xs=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22ooq5F7aq%2FzDhwnurs%2FFHABaMA4K%2FPsX%2FDM5un8Zk6Xs%3D%22) |
 | Register document #2 | 1717353 | `M2Mv2cg4mZT8Fupt4G/aIw9aJMUT9O2aE0j5753/DHo=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22M2Mv2cg4mZT8Fupt4G%2FaIw9aJMUT9O2aE0j5753%2FDHo%3D%22) |
 | Co-signer declines #2 | 1717354 | `RVMHZhnXlSW7CQC5a7dBLSUZxXe/mx40yaojulP4toY=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22RVMHZhnXlSW7CQC5a7dBLSUZxXe%2Fmx40yaojulP4toY%3D%22) |
+| Register document #3 (recorded in the demo video) | 1717896 | `vfhRajSebFK51I/SYdmqequOgTzHve4jCq/Fqy0Hvh8=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22vfhRajSebFK51I%2FSYdmqequOgTzHve4jCq%2FFqy0Hvh8%3D%22) |
+| Owner signs #3 | 1717902 | `xVeIAtGghFtbV/f65ySVAKxTQ4iXQ4oHR8YgcUQFFHE=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22xVeIAtGghFtbV%2Ff65ySVAKxTQ4iXQ4oHR8YgcUQFFHE%3D%22) |
+| Co-signer signs #3, fully signed | 1717912 | `sIWqu2hDjV6tciIBINa/gmHF1QlS/Jo9qIpbhwi2ypI=` | [RPC](https://rpc.onyx.testnets.gno.land/tx?hash=%22sIWqu2hDjV6tciIBINa%2FgmHF1QlS%2FJo9qIpbhwi2ypI%3D%22) |
 
-Before the co-signer signed #1, a signature with the hash of an edited copy of the agreement was sent and refused by the realm with "digest does not match the registered document". A failed call is not recorded as a successful transaction.
+Before the co-signer signed #1 and again before the co-signer signed #3 (live in the demo video), a signature with the hash of an edited copy of the file was sent and refused by the realm with "digest does not match the registered document". A failed call is not recorded as a successful transaction.
 
 
 ## The problem
@@ -57,6 +61,8 @@ Countersign answers all three with a public record that nobody can quietly edit,
 6. **Anyone verifies.** Hash any copy of the file and open `countersign:hash/SHA256`. A match lists every document registered with that exact file and its status.
 
 The owner can **revoke** a document (for example when a corrected version replaces it) or **transfer** ownership. Nothing is deleted: revocations, transfers, signatures and declines all stay in the history.
+
+Revoking is allowed at any stage, including after every signer has signed. The owner can still revoke a fully signed document: its status changes to **Revoked**, `IsFullySigned` returns false, and the revocation shows in the document's history and on its page. Countersign records what happened and does not stop the owner from withdrawing a document, so treat a fully signed status as a snapshot until you have checked that the document is not revoked.
 
 ### Statuses
 
@@ -127,14 +133,14 @@ Design choices:
 
 ## Tech stack
 
-- Gno (`gno = "0.9"` in `gnomod.toml`), run and tested with the `gno` CLI built from gno.land release `v1.8.1-rc.1`, the version the Onyx testnet (`onyx-1`) runs
+- Gno (`gno = "0.9"` in `gnomod.toml`), run and tested with the `gno` CLI built from gno.land commit `296f29ac` (tag `v1.8.1`). The Onyx testnet (`onyx-1`) runs this same commit as `v1.8.1-rc.1`
 - gno.land packages: `p/nt/avl/v0`, `p/nt/mux/v0`, `p/nt/ufmt/v0`, `p/nt/markdown/sanitize/v0`; tests use `p/nt/uassert/v0`, `p/nt/urequire/v0`, `p/nt/testutils/v0`
 - `gnokey` to deploy and call, `gnodev` for a local chain, gnoweb for the interface
 - Go 1.25.9 or newer, only to build the Gno tools
 
 ## Run it
 
-Install the Gno tools (from a checkout of github.com/gnolang/gno at tag `v1.8.1-rc.1`):
+Install the Gno tools (from a checkout of github.com/gnolang/gno at tag `v1.8.1`):
 
 ```sh
 cd gnovm && go install ./cmd/gno
@@ -183,7 +189,7 @@ Network details: https://docs.gno.land/resources/gnoland-networks
 
 ## Demo video
 
-[demo/countersign-demo.mp4](demo/countersign-demo.mp4) is a 2 minute 4 second captioned walkthrough of the live realm on Onyx: hashing the file, registering it, the realm's Sign form, signing, the refused edited copy, verification by fingerprint and a declined document. Captions are also in [demo/countersign-demo.srt](demo/countersign-demo.srt).
+[demo/countersign-demo.mp4](demo/countersign-demo.mp4) is a 2 minute 16 second captioned screen recording of a live run on the Onyx testnet. It creates a file and hashes it, registers it as document #3 with `gnokey`, shows the owner's signature, then the co-signer's signature with an edited copy (refused) and with the correct hash, and finally the gnoweb pages: the certificate, verify by fingerprint and the address page. The terminal uses a small shell function named `gnokey` that adds the network flags, unlocks the demo key without showing the prompt and trims the output to the result lines. Captions are also in [demo/countersign-demo.srt](demo/countersign-demo.srt).
 
 ## Tests
 
